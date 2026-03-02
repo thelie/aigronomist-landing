@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepDala</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #2D6A4F;
+      --green-mid:  #52B788;
+      --green-light:#D8F3DC;
+      --bg:         #F4FAF6;
+      --text:       #1B2D2A;
+      --muted:      #5A7A6E;
+      --white:      #ffffff;
+      --radius:     12px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: var(--white);
+      border-bottom: 1px solid #E4EEE8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--green-mid); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* language toggle */
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .lang-toggle button {
+      padding: 6px 14px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green);
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-toggle button.active {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    /* sign-in button */
+    .btn-signin {
+      padding: 8px 22px;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-signin:hover { background: #235540; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 40px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--radius);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #235540; transform: translateY(-1px); }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 70px 24px;
+      background: var(--white);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 48px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid #DFF0E5;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── SHARED ── */
+    .section-inner { max-width: 1060px; margin: 0 auto; }
+
+    /* ── APP SCREENSHOTS ── */
+    .app-section { padding: 70px 24px; background: var(--bg); }
+
+    .app-features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .app-feature { display: flex; gap: 16px; align-items: flex-start; }
+    .app-num {
+      flex-shrink: 0;
+      width: 34px; height: 34px;
+      background: var(--green);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      margin-top: 1px;
+    }
+    .app-feature h3 { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+    .app-feature p  { font-size: 0.88rem; color: var(--muted); }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .screenshot-item { margin: 0; }
+    .screenshot-item img {
+      width: 100%; display: block;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      border: 1px solid #DFF0E5;
+    }
+    .screenshot-item figcaption {
+      text-align: center; font-size: 0.8rem;
+      color: var(--muted); margin-top: 8px;
+    }
+
+    /* ── AI ADVANTAGE ── */
+    .ai-section { padding: 70px 24px; background: var(--white); }
+
+    .ai-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+    }
+    .ai-pillar h3 { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+    .ai-pillar > p, .ai-pillar ul { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .ai-pillar ul { padding-left: 18px; }
+    .ai-pillar li { margin-bottom: 6px; }
+    .ai-pillar img { width: 100%; border-radius: 8px; display: block; }
+
+    /* ── ROI ── */
+    .roi-section { padding: 70px 24px; background: var(--bg); }
+
+    .roi-compare {
+      display: flex; gap: 40px;
+      justify-content: center; flex-wrap: wrap;
+      margin: 0 auto 36px;
+    }
+    .roi-box { text-align: center; flex: 1; min-width: 220px; max-width: 320px; }
+    .roi-dots {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin: 0 auto 20px;
+    }
+    .roi-dot { width: 13px; height: 13px; border-radius: 50%; background: #C8DFD0; }
+    .roi-dot.filled { background: var(--green); }
+    .roi-amount { font-size: 3.2rem; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 8px; }
+    .roi-tenge  { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .roi-desc   { font-size: 0.88rem; color: var(--muted); }
+    .roi-cta    {
+      text-align: center; font-size: 1.05rem;
+      color: var(--green); font-weight: 600;
+      max-width: 600px; margin: 0 auto;
+    }
+
+    /* ── TRACTION ── */
+    .traction-section { padding: 70px 24px; background: var(--white); }
+
+    .traction-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .traction-left h3, .traction-right h3 {
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--green); margin-bottom: 20px;
+    }
+    .traction-list {
+      padding-left: 22px;
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 32px;
+    }
+    .traction-list li { font-size: 0.95rem; color: var(--text); }
+    .traction-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .traction-photos img { width: 100%; border-radius: var(--radius); display: block; }
+
+    .roadmap { display: flex; flex-direction: column; gap: 24px; }
+    .roadmap-item { display: flex; gap: 16px; align-items: flex-start; }
+    .roadmap-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .roadmap-item strong { display: block; font-size: 0.95rem; color: var(--green); margin-bottom: 4px; }
+    .roadmap-item p { font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 700px) {
+      .traction-layout { grid-template-columns: 1fr; }
+      .traction-photos { grid-template-columns: 1fr; }
+    }
+
+    /* ── TEAM ── */
+    .team-section { padding: 70px 24px; background: var(--bg); }
+
+    .team-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .team-grid {
+      display: flex; flex-direction: column;
+      gap: 20px;
+    }
+    .team-member {
+      display: flex; gap: 20px; align-items: flex-start;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid #DFF0E5;
+    }
+    .team-avatar {
+      flex-shrink: 0;
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.05rem;
+      overflow: hidden;
+    }
+    .team-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .team-info h3 { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .team-info p  { font-size: 0.875rem; color: var(--muted); }
+
+    .team-group { text-align: center; position: sticky; top: 80px; }
+    .team-group img {
+      width: 100%; border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: block; margin-bottom: 10px;
+    }
+    .team-group p { font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 700px) {
+      .team-layout { grid-template-columns: 1fr; }
+      .team-group { position: static; max-width: 480px; margin: 0 auto; }
+    }
+
+    /* ── APP CTA ── */
+    .app-cta-section { padding: 70px 24px; background: var(--green); color: var(--white); }
+
+    .app-cta-inner { display: flex; gap: 48px; align-items: center; }
+    .app-cta-text { flex: 1; }
+    .app-cta-title { font-size: 1.8rem; font-weight: 700; color: var(--white); margin-bottom: 24px; }
+
+    .app-cta-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 32px;
+    }
+    .app-cta-list li { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+    .app-cta-list li::before { content: '✓'; font-weight: 700; color: var(--green-mid); font-size: 1.1rem; }
+
+    .app-cta-links { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .btn-white { background: var(--white); color: var(--green); }
+    .btn-white:hover { background: var(--green-light); transform: translateY(-1px); }
+    .app-contact { font-size: 0.9rem; opacity: 0.85; line-height: 1.6; }
+    .app-contact a { color: var(--white); }
+
+    .app-cta-screenshot { flex-shrink: 0; width: 240px; margin: 0; }
+    .app-cta-screenshot img {
+      width: 100%; border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      display: block;
+    }
+
+    @media (max-width: 700px) {
+      .app-cta-inner { flex-direction: column-reverse; }
+      .app-cta-screenshot { width: 180px; margin: 0 auto; }
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact {
+      padding: 80px 24px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .contact .section-title { margin-bottom: 12px; }
+    .contact-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-size: 0.95rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--white);
+      padding: 36px;
+      border-radius: var(--radius);
+      border: 1px solid #DFF0E5;
+    }
+
+    form input, form select, form textarea {
+      padding: 12px 16px;
+      border: 1px solid #C7E3CF;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      font-family: inherit;
+      transition: border 0.2s;
+    }
+    form input:focus, form select:focus, form textarea:focus {
+      border-color: var(--green-mid);
+    }
+
+    form textarea { resize: vertical; min-height: 80px; }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: -6px;
+    }
+
+    .btn-submit {
+      padding: 13px;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { background: #235540; }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* success message */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: var(--green-light);
+      border-radius: var(--radius);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 24px 28px;
+      background: var(--white);
+      border-top: 1px solid #E4EEE8;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    footer .logo { font-size: 1rem; display: inline-block; }
+
+    .footer-nav {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--green); }
+
+    .footer-copy {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid #E4EEE8;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    /* ── SCROLL OFFSET for sticky header ── */
+    #features, #app, #team, #contact { scroll-margin-top: 72px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      header { padding: 14px 20px; }
+      form { padding: 24px 20px; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+      .footer-nav { justify-content: center; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="logo">Deep<span>Dala</span></div>
+  <div class="header-right">
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('ru')">RU</button>
+      <button onclick="setLang('kz')">KZ</button>
+    </div>
+    <a href="#contact" class="btn-signin" data-ru="Войти" data-kz="Кіру">Войти</a>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-badge" data-ru="AI для агросектора" data-kz="Ауыл шаруашылығы үшін AI">AI для агросектора</div>
+  <h1 data-ru="Умный помощник для вашего поля" data-kz="Сіздің алқабыңыз үшін ақылды көмекші">Умный помощник для вашего поля</h1>
+  <p data-ru="DeepDala анализирует данные о почве, погоде и урожае — и даёт точные рекомендации для максимального результата."
+     data-kz="DeepDala топырақ, ауа-райы және өнім туралы деректерді талдайды — нәтижені барынша арттыру үшін нақты ұсыныстар береді.">
+    DeepDala анализирует данные о почве, погоде и урожае — и даёт точные рекомендации для максимального результата.
+  </p>
+  <a href="#contact" class="btn-primary" data-ru="Начать бесплатно" data-kz="Тегін бастау">Начать бесплатно</a>
+</section>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section class="features" id="features">
+  <h2 class="section-title" data-ru="Что умеет DeepDala" data-kz="DeepDala не істей алады">Что умеет DeepDala</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3 data-ru="Анализ почвы" data-kz="Топырақ талдауы">Анализ почвы</h3>
+      <p data-ru="Интерпретирует результаты лабораторных анализов и рекомендует удобрения."
+         data-kz="Зертханалық талдау нәтижелерін түсіндіреді және тыңайтқыштарды ұсынады.">
+        Интерпретирует результаты лабораторных анализов и рекомендует удобрения.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🌤️</div>
+      <h3 data-ru="Погода и риски" data-kz="Ауа-райы және тәуекелдер">Погода и риски</h3>
+      <p data-ru="Предупреждает о заморозках, засухе и болезнях за несколько дней до события."
+         data-kz="Оқиғадан бірнеше күн бұрын аяздар, құрғақшылық және ауруларды ескертеді.">
+        Предупреждает о заморозках, засухе и болезнях за несколько дней до события.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3 data-ru="Прогноз урожая" data-kz="Өнім болжамы">Прогноз урожая</h3>
+      <p data-ru="Строит прогноз на основе исторических данных и текущего состояния поля."
+         data-kz="Тарихи деректер мен өрістің ағымдағы жағдайына негізделген болжам жасайды.">
+        Строит прогноз на основе исторических данных и текущего состояния поля.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3 data-ru="AI-консультант" data-kz="AI-кеңесші">AI-консультант</h3>
+      <p data-ru="Отвечает на вопросы агронома в любое время — как опытный эксперт."
+         data-kz="Агрономның сұрақтарына кез келген уақытта тәжірибелі маман ретінде жауап береді.">
+        Отвечает на вопросы агронома в любое время — как опытный эксперт.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ APP SCREENSHOTS ═══════════════ -->
+<section class="app-section" id="app">
+  <div class="section-inner">
+    <h2 class="section-title"
+        data-ru="DeepDala APP: Основные функции приложения"
+        data-kz="DeepDala APP: Қолданбаның негізгі функциялары">DeepDala APP: Основные функции приложения</h2>
+
+    <div class="app-features-list">
+      <div class="app-feature">
+        <div class="app-num">1</div>
+        <div>
+          <h3 data-ru="Полевой мониторинг по NDVI"
+              data-kz="NDVI бойынша далалық мониторинг">Полевой мониторинг по NDVI</h3>
+          <p data-ru="Вегетационные индексы на основе мультиспектральных данных со спутника Sentinel-2"
+             data-kz="Sentinel-2 жерсерігінің мультиспектрлік деректері негізіндегі өсімдік индекстері">
+            Вегетационные индексы на основе мультиспектральных данных со спутника Sentinel-2
+          </p>
+        </div>
+      </div>
+      <div class="app-feature">
+        <div class="app-num">2</div>
+        <div>
+          <h3 data-ru="Данные о погоде"
+              data-kz="Ауа-райы деректері">Данные о погоде</h3>
+          <p data-ru="Актуальные метеоданные, прогноз погоды, исторические данные"
+             data-kz="Өзекті метеодеректер, ауа-райы болжамы, тарихи деректер">
+            Актуальные метеоданные, прогноз погоды, исторические данные
+          </p>
+        </div>
+      </div>
+      <div class="app-feature">
+        <div class="app-num">3</div>
+        <div>
+          <h3 data-ru="Аналитические отчёты"
+              data-kz="Аналитикалық есептер">Аналитические отчёты</h3>
+          <p data-ru="Сложная аналитика в доступном формате для эффективного принятия решений"
+             data-kz="Тиімді шешім қабылдауға арналған қолжетімді форматтағы күрделі аналитика">
+            Сложная аналитика в доступном формате для эффективного принятия решений
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screenshots-grid">
+      <figure class="screenshot-item">
+        <img src="docs/images/img-003.jpg"
+             alt="NDVI Map View — спутниковый мониторинг поля" />
+        <figcaption data-ru="NDVI мониторинг поля" data-kz="Алқапты NDVI мониторингі">NDVI мониторинг поля</figcaption>
+      </figure>
+      <figure class="screenshot-item">
+        <img src="docs/images/img-004.jpg"
+             alt="Погодный дашборд — ежедневные данные о температуре и осадках" />
+        <figcaption data-ru="Данные о погоде" data-kz="Ауа-райы деректері">Данные о погоде</figcaption>
+      </figure>
+      <figure class="screenshot-item">
+        <img src="docs/images/img-005.jpg"
+             alt="Weather Impact Analysis — аналитика за период" />
+        <figcaption data-ru="Аналитические отчёты" data-kz="Аналитикалық есептер">Аналитические отчёты</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ AI ADVANTAGE ═══════════════ -->
+<section class="ai-section">
+  <div class="section-inner">
+    <h2 class="section-title"
+        data-ru="AI — конкурентное преимущество"
+        data-kz="AI — бәсекелік артықшылық">AI — конкурентное преимущество</h2>
+
+    <div class="ai-pillars">
+
+      <div class="ai-pillar">
+        <h3 data-ru="Предсказание урожайности"
+            data-kz="Өнімділікті болжау">Предсказание урожайности</h3>
+        <p data-ru="Урожайность зерновых культур можно прогнозировать за 3–4 месяца до сбора урожая"
+           data-kz="Дәнді дақылдар өнімділігін жинауға дейін 3–4 ай бұрын болжауға болады">
+          Урожайность зерновых культур можно прогнозировать за 3–4 месяца до сбора урожая
+        </p>
+        <img src="docs/images/img-008.jpg" alt="График прогноза урожайности" />
+      </div>
+
+      <div class="ai-pillar">
+        <h3 data-ru="Мониторинг состояния культур"
+            data-kz="Дақылдар жағдайын мониторингтеу">Мониторинг состояния культур</h3>
+        <p data-ru="NDVI выявляет нарушение питания и заболевания растений, а также наличие сорняков или вредителей"
+           data-kz="NDVI өсімдіктердің тамақтану бұзылыстарын, ауруларын, арамшөптер мен зиянкестерді анықтайды">
+          NDVI выявляет нарушение питания и заболевания растений, а также наличие сорняков или вредителей
+        </p>
+        <img src="docs/images/img-009.jpg" alt="NDVI — сравнение здорового и стрессового растения" />
+      </div>
+
+      <div class="ai-pillar">
+        <h3 data-ru="Повышение урожайности"
+            data-kz="Өнімділікті арттыру">Повышение урожайности</h3>
+        <ul>
+          <li data-ru="Увеличение урожая на 17 т/га"
+              data-kz="Өнімді 17 т/га арттыру">Увеличение урожая на 17 т/га</li>
+          <li data-ru="Увеличение дохода на 14–26%"
+              data-kz="Табысты 14–26%-ға арттыру">Увеличение дохода на 14–26%</li>
+          <li data-ru="Прирост дохода: 50–200 тыс. тенге с гектара"
+              data-kz="Табыс өсімі: гектардан 50–200 мың теңге">Прирост дохода: 50–200 тыс. тенге с гектара</li>
+        </ul>
+        <img src="docs/images/img-010.jpg" alt="Опрыскивание поля трактором" />
+      </div>
+
+      <div class="ai-pillar">
+        <h3 data-ru="Эффективность использования"
+            data-kz="Пайдалану тиімділігі">Эффективность использования</h3>
+        <ul>
+          <li data-ru="Применение удобрений, агрохимии и ирригации только там, где необходимо"
+              data-kz="Тыңайтқыштарды, агрохимияны және суаруды тек қажет жерде қолдану">Применение удобрений, агрохимии и ирригации только там, где необходимо</li>
+          <li data-ru="Эффективность азотных удобрений +15% в пшенице"
+              data-kz="Бидайда азоттық тыңайтқыштардың тиімділігі +15%">Эффективность азотных удобрений +15% в пшенице</li>
+          <li data-ru="Расход азотных удобрений −5%"
+              data-kz="Азоттық тыңайтқыштар шығыны −5%">Расход азотных удобрений −5%</li>
+        </ul>
+        <img src="docs/images/img-011.jpg" alt="Применение удобрений NPK" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ROI ═══════════════ -->
+<section class="roi-section">
+  <div class="section-inner">
+    <h2 class="section-title"
+        data-ru="Сколько вы можете дозаработать за 1 сезон с DeepDala?"
+        data-kz="DeepDala-мен 1 маусымда қанша қосымша табуға болады?">Сколько вы можете дозаработать за 1 сезон с DeepDala?</h2>
+
+    <div class="roi-compare">
+      <div class="roi-box">
+        <div class="roi-dots" id="dots-50m"></div>
+        <div class="roi-amount">50М</div>
+        <div class="roi-tenge">+50 000 000 ₸</div>
+        <div class="roi-desc"
+             data-ru="Для хозяйства в 1 000 га"
+             data-kz="1 000 га шаруашылық үшін">Для хозяйства в 1 000 га</div>
+      </div>
+      <div class="roi-box">
+        <div class="roi-dots" id="dots-500m"></div>
+        <div class="roi-amount">500М</div>
+        <div class="roi-tenge">+500 000 000 ₸</div>
+        <div class="roi-desc"
+             data-ru="Для крупного агробизнеса в 10 000 га (1 Миллион Долларов)"
+             data-kz="10 000 га ірі агробизнес үшін (1 Миллион Доллар)">Для крупного агробизнеса в 10 000 га (1 Миллион Долларов)</div>
+      </div>
+    </div>
+
+    <p class="roi-cta"
+       data-ru="Как вам такая выгода? Давайте дозаработаем ваши упущенные деньги!"
+       data-kz="Мұндай пайда қалай? Жоғалтқан ақшаңызды бірге табайық!">
+      Как вам такая выгода? Давайте дозаработаем ваши упущенные деньги!
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════ TRACTION & ROADMAP ═══════════════ -->
+<section class="traction-section">
+  <div class="section-inner">
+    <h2 class="section-title"
+        data-ru="Traction &amp; Roadmap"
+        data-kz="Traction &amp; Roadmap">Traction &amp; Roadmap</h2>
+
+    <div class="traction-layout">
+      <div class="traction-left">
+        <h3 data-ru="Наши достижения" data-kz="Біздің жетістіктеріміз">Наши достижения</h3>
+        <ol class="traction-list">
+          <li data-ru='Участие в инкубационной программе «Startup Garage 1.4» от Astana Hub — <strong>TOP 40</strong>'
+              data-kz='Astana Hub-тың «Startup Garage 1.4» инкубациялық бағдарламасына қатысу — <strong>TOP 40</strong>'>
+            Участие в инкубационной программе «Startup Garage 1.4» от Astana Hub — <strong>TOP 40</strong>
+          </li>
+          <li data-ru="Создали функционирующий <strong>MVP</strong>"
+              data-kz="Жұмыс істейтін <strong>MVP</strong> жасадық">
+            Создали функционирующий <strong>MVP</strong>
+          </li>
+          <li data-ru="Выиграли в 2 стартап-конкурсах и заработали <strong>1 050 000 тенге</strong>"
+              data-kz="2 стартап-конкурста жеңіп, <strong>1 050 000 теңге</strong> таптық">
+            Выиграли в 2 стартап-конкурсах и заработали <strong>1 050 000 тенге</strong>
+          </li>
+          <li data-ru="Переговоры с агрохолдингом <strong>Astyk Agro</strong> для запуска пилота"
+              data-kz="Пилот іске қосу үшін <strong>Astyk Agro</strong> агрохолдингімен келіссөздер">
+            Переговоры с агрохолдингом <strong>Astyk Agro</strong> для запуска пилота
+          </li>
+        </ol>
+        <div class="traction-photos">
+          <img src="docs/images/img-018.jpg"
+               alt="Симанчук Елена — победа на Qostanai Digital Day" />
+          <img src="docs/images/img-020.jpg"
+               alt="Команда Aitomaton на Kazdream" />
+        </div>
+      </div>
+
+      <div class="traction-right">
+        <h3>Roadmap</h3>
+        <div class="roadmap">
+          <div class="roadmap-item">
+            <div class="roadmap-icon">🚀</div>
+            <div>
+              <strong data-ru="Запуск базовой версии"
+                      data-kz="Базалық нұсқаны іске қосу">Запуск базовой версии</strong>
+              <p data-ru="Мониторинг полей и метеоданные. Генерация агрономических отчётов"
+                 data-kz="Алқаптар мониторингі және метеодеректер. Агрономиялық есептер генерациясы">
+                Мониторинг полей и метеоданные. Генерация агрономических отчётов
+              </p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-icon">🤖</div>
+            <div>
+              <strong data-ru="Интеграция AI и запуск премиум версии"
+                      data-kz="AI интеграциясы және премиум нұсқаны іске қосу">Интеграция AI и запуск премиум версии</strong>
+              <p data-ru="Добавление AI-ассистента агронома"
+                 data-kz="Агроном AI-ассистентін қосу">Добавление AI-ассистента агронома</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-icon">📱</div>
+            <div>
+              <strong data-ru="Расширение функционала"
+                      data-kz="Функционалды кеңейту">Расширение функционала</strong>
+              <p data-ru="Дополнительные индексы. Учёт урожая. Оффлайн доступ"
+                 data-kz="Қосымша индекстер. Өнімді есепке алу. Оффлайн қол жеткізу">
+                Дополнительные индексы. Учёт урожая. Оффлайн доступ
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TEAM ═══════════════ -->
+<section class="team-section" id="team">
+  <div class="section-inner">
+    <h2 class="section-title"
+        data-ru="Команда DeepDalaApp"
+        data-kz="DeepDalaApp командасы">Команда DeepDalaApp</h2>
+
+    <div class="team-layout">
+    <div class="team-grid">
+
+      <div class="team-member">
+        <div class="team-avatar">СЕ</div>
+        <div class="team-info">
+          <h3>Симанчук Елена</h3>
+          <p>Бакалавр естествознания, магистр естественных наук, соискатель степени PhD. Опыт работы экологом, гл. специалистом отдела коммерциализации и трансфера технологий, зав. агрохимической лабораторией</p>
+        </div>
+      </div>
+
+      <div class="team-member">
+        <div class="team-avatar">ДК</div>
+        <div class="team-info">
+          <h3>Денис Камелин</h3>
+          <p>Агроном, генетик, биоинформатик. Магистр наук по селекции животных и растений. Университет Гёттингена, Германия</p>
+        </div>
+      </div>
+
+      <div class="team-member">
+        <div class="team-avatar">ЭВ</div>
+        <div class="team-info">
+          <h3>Эдгар Вологдин</h3>
+          <p>Продуктовый директор Aitomaton</p>
+        </div>
+      </div>
+
+      <div class="team-member">
+        <div class="team-avatar">АЕ</div>
+        <div class="team-info">
+          <h3>Алфеев Евгений</h3>
+          <p>Бакалавр экономики. Опыт работы директором по развитию розничной торговли. Коммерческий директор Aitomaton, генеральный директор motowheels.kz</p>
+        </div>
+      </div>
+
+      <div class="team-member">
+        <div class="team-avatar">БУ</div>
+        <div class="team-info">
+          <h3>Бекзат Утеулин</h3>
+          <p>Робототехник с опытом создания инновационных решений в области наземных агродронов. Участник и призёр международного конкурса WRO</p>
+        </div>
+      </div>
+
+      <div class="team-member">
+        <div class="team-avatar">ЕП</div>
+        <div class="team-info">
+          <h3>Евгений Пермяков</h3>
+          <p>Ведущий инженер-конструктор самоходной автономной сухопутной платформы. Изобретатель-физик с 10+ лет опыта конструирования миниатракторов</p>
+        </div>
+      </div>
+
+      <div class="team-member">
+        <div class="team-avatar">АС</div>
+        <div class="team-info">
+          <h3>Алексей Светлаков</h3>
+          <p>Разработчик программного обеспечения полного стека, технический лидер Aitomaton</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="team-group">
+      <img src="docs/images/img-020.jpg" alt="Команда Aitomaton на выставке Kazdream" />
+      <p data-ru="Команда Aitomaton" data-kz="Aitomaton командасы">Команда Aitomaton</p>
+    </div>
+    </div><!-- /.team-layout -->
+  </div>
+</section>
+
+<!-- ═══════════════ APP CTA ═══════════════ -->
+<section class="app-cta-section">
+  <div class="section-inner app-cta-inner">
+    <div class="app-cta-text">
+      <h2 class="app-cta-title">DeepDala APP</h2>
+      <ul class="app-cta-list">
+        <li data-ru="Умные решения" data-kz="Ақылды шешімдер">Умные решения</li>
+        <li data-ru="Повышение урожайности" data-kz="Өнімділікті арттыру">Повышение урожайности</li>
+        <li data-ru="Продовольственная безопасность" data-kz="Азық-түлік қауіпсіздігі">Продовольственная безопасность</li>
+      </ul>
+      <div class="app-cta-links">
+        <a href="https://agro-front-pied.vercel.app/" class="btn-primary btn-white"
+           target="_blank" rel="noopener"
+           data-ru="Открыть приложение" data-kz="Қолданбаны ашу">Открыть приложение</a>
+        <p class="app-contact">
+          <span data-ru="Контакты:" data-kz="Байланыс:">Контакты:</span>
+          <a href="tel:+77056795574">+7 705 6795574</a><br>
+          Алфеев Евгений
+        </p>
+      </div>
+    </div>
+    <figure class="app-cta-screenshot">
+      <img src="docs/images/img-026.png"
+           alt="DeepDala APP — мобильный интерфейс NDVI карты" />
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT FORM ═══════════════ -->
+<section class="contact" id="contact">
+  <h2 class="section-title" data-ru="Оставьте контакты" data-kz="Байланыс деректерін қалдырыңыз">Оставьте контакты</h2>
+  <p class="contact-sub" data-ru="Мы свяжемся с вами для демонстрации и ранего доступа."
+                          data-kz="Демонстрация және ерте қол жеткізу үшін сізге хабарласамыз.">
+    Мы свяжемся с вами для демонстрации и раннего доступа.
+  </p>
+
+  <form id="contactForm" onsubmit="submitForm(event)">
+
+    <input type="text" id="name" required
+      data-placeholder-ru="Имя и фамилия" data-placeholder-kz="Аты-жөніңіз"
+      placeholder="Имя и фамилия" />
+
+    <input type="email" id="email" required
+      data-placeholder-ru="E-mail" data-placeholder-kz="E-mail"
+      placeholder="E-mail" />
+
+    <input type="tel" id="phone"
+      data-placeholder-ru="Телефон" data-placeholder-kz="Телефон"
+      placeholder="Телефон" />
+
+    <input type="text" id="company"
+      data-placeholder-ru="Компания / Хозяйство" data-placeholder-kz="Компания / Шаруашылық"
+      placeholder="Компания / Хозяйство" />
+
+    <select id="role">
+      <option value="" disabled selected data-ru="Ваша роль" data-kz="Сіздің рөліңіз">Ваша роль</option>
+      <option data-ru="Агроном" data-kz="Агроном" value="agronomist">Агроном</option>
+      <option data-ru="Руководитель хозяйства" data-kz="Шаруашылық басшысы" value="manager">Руководитель хозяйства</option>
+      <option data-ru="Инвестор" data-kz="Инвестор" value="investor">Инвестор</option>
+      <option data-ru="Другое" data-kz="Басқа" value="other">Другое</option>
+    </select>
+
+    <label class="form-label" for="apps"
+           data-ru="Какие приложения вы используете для анализа почвы, погоды и данных о культурах?"
+           data-kz="Топырақ, ауа-райы және дақыл деректерін талдау үшін қандай қолданбаларды пайдаланасыз?">
+      Какие приложения вы используете для анализа почвы, погоды и данных о культурах?
+    </label>
+    <textarea id="apps"
+      data-placeholder-ru="Укажите название сервиса или приложения"
+      data-placeholder-kz="Қызмет немесе қолданба атауын көрсетіңіз"
+      placeholder="Укажите название сервиса или приложения"></textarea>
+
+    <label class="form-label" for="equipment"
+           data-ru="Какое автоматизированное оборудование вы используете?"
+           data-kz="Қандай автоматтандырылған жабдықты пайдаланасыз?">
+      Какое автоматизированное оборудование вы используете?
+    </label>
+    <textarea id="equipment"
+      data-placeholder-ru="Укажите тип оборудования и производителя"
+      data-placeholder-kz="Жабдық түрі мен өндірушісін көрсетіңіз"
+      placeholder="Укажите тип оборудования и производителя"></textarea>
+
+    <button type="submit" class="btn-submit" data-ru="Отправить" data-kz="Жіберу">Отправить</button>
+    <p class="form-note"
+       data-ru="Данные защищены и не передаются третьим лицам."
+       data-kz="Деректер қорғалған және үшінші тараптарға берілмейді.">
+      Данные защищены и не передаются третьим лицам.
+    </p>
+  </form>
+
+  <div class="success-msg" id="successMsg"
+       data-ru="Спасибо! Мы свяжемся с вами в ближайшее время."
+       data-kz="Рахмет! Жақын арада сізге хабарласамыз.">
+    Спасибо! Мы свяжемся с вами в ближайшее время.
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo">Deep<span>Dala</span></div>
+    <nav class="footer-nav">
+      <a href="#features" data-ru="Возможности" data-kz="Мүмкіндіктер">Возможности</a>
+      <a href="#app" data-ru="Приложение" data-kz="Қолданба">Приложение</a>
+      <a href="#team" data-ru="Команда" data-kz="Команда">Команда</a>
+      <a href="#contact" data-ru="Контакты" data-kz="Байланыс">Контакты</a>
+      <a href="https://agro-front-pied.vercel.app/" target="_blank" rel="noopener"
+         data-ru="Открыть приложение" data-kz="Қолданбаны ашу">Открыть приложение</a>
+    </nav>
+  </div>
+  <div class="footer-copy">
+    <p data-ru="© 2026 DeepDala. Все права защищены."
+       data-kz="© 2026 DeepDala. Барлық құқықтар қорғалған.">
+      © 2026 DeepDala. Все права защищены.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // ── ROI dot grids ──────────────────────────────────────────────
+  (function() {
+    function makeDots(id, filledCount) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      for (var i = 0; i < 100; i++) {
+        var s = document.createElement('span');
+        s.className = 'roi-dot' + (i >= (100 - filledCount) ? ' filled' : '');
+        el.appendChild(s);
+      }
+    }
+    makeDots('dots-50m', 50);
+    makeDots('dots-500m', 100);
+  })();
+
+  // ── Language switcher ──────────────────────────────────────────
+  let currentLang = 'ru';
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    // update toggle buttons
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+
+    // update all text nodes
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      const text = el.getAttribute('data-' + lang);
+      if (text) el.textContent = text;
+    });
+
+    // update placeholders
+    document.querySelectorAll('[data-placeholder-ru]').forEach(el => {
+      const ph = el.getAttribute('data-placeholder-' + lang);
+      if (ph) el.placeholder = ph;
+    });
+
+    // update select options
+    document.querySelectorAll('select option[data-ru]').forEach(opt => {
+      const text = opt.getAttribute('data-' + lang);
+      if (text) opt.textContent = text;
+    });
+
+    document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
+  }
+
+  // ── Hash scroll fix (re-apply after JS changes page height) ───
+  window.addEventListener('load', function() {
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      }
+    }
+  });
+
+  // ── Form submit ────────────────────────────────────────────────
+  function submitForm(e) {
+    e.preventDefault();
+
+    const data = {
+      name:    document.getElementById('name').value,
+      email:   document.getElementById('email').value,
+      phone:   document.getElementById('phone').value,
+      company:   document.getElementById('company').value,
+      role:      document.getElementById('role').value,
+      apps:      document.getElementById('apps').value,
+      equipment: document.getElementById('equipment').value,
+      lang:    currentLang,
+      ts:      new Date().toISOString()
+    };
+
+    // Log to console (replace with your endpoint / webhook)
+    console.log('Lead:', data);
+
+    // ── Replace this block with your webhook / API call ──────────
+    // fetch('https://your-endpoint.example.com/leads', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(data)
+    // });
+    // ─────────────────────────────────────────────────────────────
+
+    document.getElementById('contactForm').style.display = 'none';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    msg.textContent = msg.getAttribute('data-' + currentLang);
+  }
+</script>
+</body>
+</html>
